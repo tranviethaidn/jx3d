@@ -1,0 +1,248 @@
+{
+  "started": "2026-12-16T10:52:15.572Z",
+  "base": "http://127.0.0.1:4188/",
+  "checks": {
+    "reference": {
+      "width": 1793,
+      "height": 877,
+      "captures": {
+        "hero": {
+          "width": 1793,
+          "height": 877,
+          "meanLuma": 86.349,
+          "lumaStdDev": 48.752
+        },
+        "zoom": {
+          "width": 1793,
+          "height": 877,
+          "meanLuma": 111.455,
+          "lumaStdDev": 50.267
+        },
+        "orbit": {
+          "width": 1793,
+          "height": 877,
+          "meanLuma": 118.448,
+          "lumaStdDev": 48.001
+        },
+        "reset": {
+          "width": 1793,
+          "height": 877,
+          "meanLuma": 86.349,
+          "lumaStdDev": 48.752
+        }
+      },
+      "url": "http://127.0.0.1:4188/?still=",
+      "metrics": {
+        "backend": "WebGPU",
+        "tier": "high",
+        "shadowSize": 4096,
+        "calls": 4,
+        "frameCalls": 4,
+        "drawCalls": 100,
+        "triangles": 1480706,
+        "points": 0,
+        "lines": 0,
+        "timestamp": 0,
+        "geometries": 55,
+        "textures": 11,
+        "attributes": 167,
+        "indexAttributes": 26,
+        "storageAttributes": 0,
+        "indirectStorageAttributes": 0,
+        "readbackBuffers": 0,
+        "programs": 27,
+        "renderTargets": 3,
+        "total": 261129395,
+        "texturesSize": 182277790,
+        "attributesSize": 72250904,
+        "indexAttributesSize": 6420912,
+        "storageAttributesSize": 0,
+        "indirectStorageAttributesSize": 0,
+        "readbackBuffersSize": 0,
+        "programsSize": 179789,
+        "time": 0,
+        "frame": 1,
+        "zoom": 1,
+        "width": 1793,
+        "height": 877
+      },
+      "wheel": {
+        "meanLumaDelta": 56.428,
+        "changedPercent": 93.272
+      },
+      "drag": {
+        "meanLumaDelta": 57.468,
+        "changedPercent": 93.68
+      },
+      "reset": {
+        "meanLumaDelta": 0,
+        "changedPercent": 0
+      }
+    },
+    "desktop": {
+      "width": 1920,
+      "height": 1080,
+      "captures": {
+        "desktop": {
+          "width": 1920,
+          "height": 1080,
+          "meanLuma": 85.066,
+          "lumaStdDev": 47.803
+        }
+      },
+      "url": "http://127.0.0.1:4188/",
+      "metrics": {
+        "backend": "WebGPU",
+        "tier": "high",
+        "shadowSize": 4096,
+        "calls": 900,
+        "frameCalls": 4,
+        "drawCalls": 100,
+        "triangles": 1480706,
+        "points": 0,
+        "lines": 0,
+        "timestamp": 0,
+        "geometries": 55,
+        "textures": 11,
+        "attributes": 167,
+        "indexAttributes": 26,
+        "storageAttributes": 0,
+        "indirectStorageAttributes": 0,
+        "readbackBuffers": 0,
+        "programs": 27,
+        "renderTargets": 3,
+        "total": 271433565,
+        "texturesSize": 192581960,
+        "attributesSize": 72250904,
+        "indexAttributesSize": 6420912,
+        "storageAttributesSize": 0,
+        "indirectStorageAttributesSize": 0,
+        "readbackBuffersSize": 0,
+        "programsSize": 179789,
+        "time": 4.000399999999998,
+        "frame": 225,
+        "zoom": 1,
+        "width": 1920,
+        "height": 1080
+      },
+      "timing": {
+        "frames": 180,
+        "elapsedMs": 3001.9,
+        "rafFps": 59.962,
+        "medianMs": 16.7,
+        "p95Ms": 18
+      }
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "captures": {
+        "mobile": {
+          "width": 390,
+          "height": 844,
+          "meanLuma": 108.169,
+          "lumaStdDev": 51.516
+        }
+      },
+      "url": "http://127.0.0.1:4188/?webgl=&low=",
+      "metrics": {
+        "backend": "WebGL2",
+        "tier": "low",
+        "shadowSize": 2048,
+        "calls": 9,
+        "frameCalls": 2,
+        "drawCalls": 30,
+        "triangles": 602368,
+        "points": 0,
+        "lines": 0,
+        "timestamp": 0,
+        "geometries": 53,
+        "textures": 8,
+        "attributes": 115,
+        "indexAttributes": 26,
+        "storageAttributes": 0,
+        "indirectStorageAttributes": 0,
+        "readbackBuffers": 0,
+        "programs": 27,
+        "renderTargets": 2,
+        "total": 117584293,
+        "texturesSize": 53230084,
+        "attributesSize": 58217816,
+        "indexAttributesSize": 5946252,
+        "storageAttributesSize": 0,
+        "indirectStorageAttributesSize": 0,
+        "readbackBuffersSize": 0,
+        "programsSize": 190141,
+        "time": 0.17586599999999988,
+        "frame": 4,
+        "zoom": 1,
+        "width": 390,
+        "height": 844
+      }
+    },
+    "animation": {
+      "width": 1280,
+      "height": 720,
+      "captures": {
+        "motion-start": {
+          "width": 1280,
+          "height": 720,
+          "meanLuma": 84.394,
+          "lumaStdDev": 46.907
+        },
+        "motion-end": {
+          "width": 1280,
+          "height": 720,
+          "meanLuma": 84.398,
+          "lumaStdDev": 46.909
+        }
+      },
+      "url": "http://127.0.0.1:4188/",
+      "metrics": {
+        "backend": "WebGPU",
+        "tier": "high",
+        "shadowSize": 4096,
+        "calls": 16,
+        "frameCalls": 4,
+        "drawCalls": 100,
+        "triangles": 1480706,
+        "points": 0,
+        "lines": 0,
+        "timestamp": 0,
+        "geometries": 55,
+        "textures": 11,
+        "attributes": 167,
+        "indexAttributes": 26,
+        "storageAttributes": 0,
+        "indirectStorageAttributes": 0,
+        "readbackBuffers": 0,
+        "programs": 27,
+        "renderTargets": 3,
+        "total": 247745565,
+        "texturesSize": 168893960,
+        "attributesSize": 72250904,
+        "indexAttributesSize": 6420912,
+        "storageAttributesSize": 0,
+        "indirectStorageAttributesSize": 0,
+        "readbackBuffersSize": 0,
+        "programsSize": 179789,
+        "time": 0.31679999999999997,
+        "frame": 4,
+        "zoom": 1,
+        "width": 1280,
+        "height": 720
+      },
+      "motion": {
+        "meanLumaDelta": 4.332,
+        "changedPercent": 19.665
+      },
+      "video": "motion.webm",
+      "videoBytes": 1135197
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "chrome": "159.0.8154.58",
+  "finished": "2026-12-16T10:52:33.079Z",
+  "passed": true
+}

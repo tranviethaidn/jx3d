@@ -1,0 +1,4 @@
+interface:
+  display_name: "JX3D Reference Architecture"
+  short_description: "Model and integrate buildings from references"
+  default_prompt: "Use $jx3d-reference-architecture to reconstruct this building from the supplied reference."

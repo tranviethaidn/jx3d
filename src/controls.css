@@ -1,0 +1,100 @@
+#hud {
+  --gold:#e6c38b;
+  --edge:#c8a46b66;
+  --space:clamp(10px,2vw,24px);
+  position:fixed;
+  top:max(var(--space),env(safe-area-inset-top));
+  right:max(var(--space),env(safe-area-inset-right));
+  color:#f4ead6;
+  font:14px/1.4 system-ui,sans-serif;
+  user-select:none;
+  color-scheme:dark;
+}
+#hud[hidden],#hud [hidden]{display:none!important}
+#hud :is(button,select) {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  border:1px solid var(--edge);
+  border-radius:4px;
+  font:inherit;
+  color:inherit;
+  min-height:40px;
+  padding:0 8px;
+  background:#ffffff09;
+  touch-action:manipulation;
+}
+#hud :is(button,select):hover{background:#e4c1871c;border-color:var(--gold)}
+#hud :focus-visible{outline:2px solid #ffe6b7;outline-offset:1px}
+#hud svg{color:var(--gold)}
+#hud #options,#hud section{
+  background:linear-gradient(125deg,#21322ef7,#121e1cf7 72%);
+  border:1px solid #bc995e;
+  border-radius:6px;
+  box-shadow:0 4px 24px #090c0b70,inset 0 0 0 3px #111a18,inset 0 0 0 4px #bda16757;
+}
+#hud #options{padding:0 17px;min-height:44px;font:600 16px Georgia,serif}
+#hud #options:hover{color:#ffdf9f;border-color:#ffe3ac}
+#hud section{
+  width:min(294px,calc(100vw - 2 * var(--space)));
+  max-height:calc(100dvh - 2 * var(--space) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:5px 19px 16px;
+  scrollbar-width:thin;
+  scrollbar-color:#988259 transparent;
+}
+#hud header{
+  margin:0 -14px;
+  padding:12px 6px 10px 15px;
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#172622;
+  border-bottom:1px solid var(--edge);
+}
+#hud header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 63%;z-index:-1;opacity:.24}
+#hud h2{margin:0;font:700 31px/1.4 ThuPhap,Georgia,serif;color:#ffdfac;text-shadow:0 1px 5px #150e01}
+#hud #collapse{width:40px;border-color:transparent;background:transparent}
+#hud #collapse:hover{background:#0004}
+#hud h3{
+  margin:16px 0 9px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-transform:uppercase;
+  font:600 13px Georgia,serif;
+  color:var(--gold);
+  letter-spacing:.12em;
+}
+#hud h3:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge),#c8a46b17)}
+#hud .row{display:flex;gap:6px;margin:8px 0}
+#hud .row button{flex:1}
+#hud button[aria-pressed=true]{background:linear-gradient(#f1d5a3,#d9b579);color:#272416;font-weight:600;border-color:#ffdfa6}
+#hud button[aria-pressed=true] svg{color:inherit}
+#hud label,#hud #reflections,#hud footer{display:flex;align-items:center;justify-content:space-between}
+#hud label{margin-top:13px}
+#hud output{color:var(--gold);font-variant-numeric:tabular-nums}
+#hud input{display:block;cursor:pointer;margin:0;width:100%;height:29px;accent-color:var(--gold)}
+#hud #reflections{border:0;padding:0;width:100%;background:none;min-height:36px}
+#hud #reflections i{width:34px;height:18px;border-radius:16px;border:1px solid #a29880;background:#39423c}
+#hud #reflections i:after{content:'';display:block;width:12px;height:12px;border-radius:50%;margin:2px;background:#dad4c7}
+#hud #reflections[aria-checked=true] i{background:#e4be81;border-color:#f2d397}
+#hud #reflections[aria-checked=true] i:after{transform:translateX(16px);background:#25312b}
+#hud select{display:block;width:100%;background-color:#15231f}
+#hud option{background:#192724}
+#hud [data-action=Space]{width:100%}
+#hud footer{border-top:1px solid var(--edge);padding-top:13px;margin-top:15px;font-size:12px;color:#d2d3c7}
+#hud kbd{font:600 11px system-ui;letter-spacing:.08em;color:var(--gold);border:1px solid var(--edge);border-radius:3px;padding:2px 4px;margin-right:2px}
+#hud #hide-touch{display:none}
+@media(any-pointer:coarse){#hud #hide-touch{display:flex;margin-top:8px;width:100%;font-size:13px;color:var(--gold)}#hud footer{display:none}#hud :is(button,select){min-height:44px}}
+
+#hud .weather-modes button{padding:0 3px;gap:5px}
+#hud .variants button{font-size:13px;padding:0 4px;min-height:36px;white-space:nowrap}
+#hud #dawn{flex:1.35}
+#hud .variants button[aria-pressed=true]{background:#42554a;color:#ffe4ae;border-color:#cca469}
+@media(any-pointer:coarse){#hud .variants button{min-height:42px}}

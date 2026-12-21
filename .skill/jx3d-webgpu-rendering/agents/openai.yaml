@@ -1,0 +1,4 @@
+interface:
+  display_name: "JX3D WebGPU Rendering"
+  short_description: "Author and debug the WebGPU render pipeline"
+  default_prompt: "Use $jx3d-webgpu-rendering to diagnose and fix the rendering problem in jx3d."

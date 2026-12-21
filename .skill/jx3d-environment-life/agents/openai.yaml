@@ -1,0 +1,4 @@
+interface:
+  display_name: "JX3D Environment Life"
+  short_description: "Build foliage, inhabitants and ambient motion"
+  default_prompt: "Use $jx3d-environment-life to improve the requested planting or ambient motion."

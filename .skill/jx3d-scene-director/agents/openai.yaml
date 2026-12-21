@@ -1,0 +1,4 @@
+interface:
+  display_name: "JX3D Scene Director"
+  short_description: "Coordinate scene changes and project handoffs"
+  default_prompt: "Use $jx3d-scene-director to plan and implement the requested jx3d scene change."

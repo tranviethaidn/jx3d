@@ -1,0 +1,4 @@
+interface:
+  display_name: "JX3D QA and Release"
+  short_description: "Verify production scenes and authorized releases"
+  default_prompt: "Use $jx3d-qa-release to verify the current change and prepare its authorized release."

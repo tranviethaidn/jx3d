@@ -1,0 +1,34 @@
+node_modules/
+dist/
+.vite/
+*.log
+.playwright/
+
+# Local reference checkout, acquired separately when needed.
+/threejs-game-skills/
+
+# Build products and repeatable browser evidence.
+/artifacts/house-preview.html
+/artifacts/house-review/
+/artifacts/integration-review/
+/artifacts/san-thu.html
+/artifacts/*.mp4
+/artifacts/blockout.png
+/artifacts/qa/*
+!/artifacts/qa/hero.png
+!/artifacts/qa/report.json
+
+# Local credentials and machine-specific configuration.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+.DS_Store
+Thumbs.db
+
+# Local offline NPC viewer and generated QA captures
+/artifacts/npc.html
+/artifacts/npc-qa/
+/artifacts/npc-village/
+/artifacts/npc-*.png

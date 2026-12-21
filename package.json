@@ -1,0 +1,27 @@
+{
+  "name": "autumn-courtyard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5188",
+    "build": "tsc --noEmit && vite build && vite build --config vite.house.config.ts",
+    "postbuild": "node scripts/standalone.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4188",
+    "capture": "node scripts/capture.mjs",
+    "verify": "node scripts/verify.mjs",
+    "verify:house": "node scripts/verify-house.mjs",
+    "tour": "node scripts/tour.mjs",
+    "build:npc": "node scripts/build-npc.mjs"
+  },
+  "dependencies": {
+    "three": "0.184.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.184.1",
+    "playwright": "1.60.0",
+    "pngjs": "7.0.0",
+    "typescript": "6.0.3",
+    "vite": "8.0.13"
+  }
+}

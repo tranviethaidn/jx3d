@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đối chiếu sân thu</title>
+<style>
+:root{color-scheme:dark;--gold:#e5bd83;--muted:#ada79c;--line:#ffffff24}
+*{box-sizing:border-box}
+body{margin:0;background:#161614;color:#efece4;font:14px system-ui,sans-serif}
+main{max-width:1853px;margin:auto;padding:22px 30px}
+header,nav,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+h1{font:400 clamp(24px,2.25vw,38px) Georgia,serif;margin:.16em 0}
+small{font:500 11px system-ui;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+nav{gap:3px;padding:4px;border:1px solid var(--line);border-radius:10px}
+button{font:inherit;color:#c0bbb2;cursor:pointer;border:0;background:none;padding:7px 13px;border-radius:6px}
+button:hover{color:white;background:#ffffff0c}
+button[aria-pressed=true]{background:#eee4d0;color:#211d16}
+figure{width:100%;position:relative;margin:18px auto;aspect-ratio:1793/877;overflow:hidden;isolation:isolate;--pos:50%;touch-action:none;cursor:ew-resize;outline:1px solid var(--line);background:#252523}
+figure:focus-visible{outline:2px solid var(--gold)}
+img{display:block;position:absolute;top:0;left:0;width:100%;height:100%;user-select:none;pointer-events:none}
+#before{clip-path:inset(0 calc(100% - var(--pos)) 0 0);position:absolute;inset:0}
+#split{height:100%;position:absolute;left:var(--pos);width:1px;background:#fff9ee;box-shadow:0 0 3px #0009}
+#split:after{content:'‹  ›';white-space:pre;font:22px Georgia;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff9ee;color:#28231c;width:35px;height:35px;line-height:32px;text-align:center;border-radius:50%}
+figcaption{position:absolute;bottom:14px;padding:6px 10px;background:#110f0bd6;backdrop-filter:blur(8px);font-size:12px;pointer-events:none;border-radius:4px}
+figcaption:first-of-type{left:14px}figcaption:last-of-type{right:14px}
+figure:not([data-mode=slide]) #split,figure:not([data-mode=slide]) figcaption{display:none}
+figure:not([data-mode=slide]) #before{clip-path:none}
+figure[data-mode=mix] #before{opacity:var(--pos)}
+figure[data-mode=diff] #before{mix-blend-mode:difference}
+figure[data-mode=diff]{cursor:default}
+section{display:flex;gap:4px;flex-wrap:wrap}section button[aria-pressed=true]{color:var(--gold);background:#e5bd8315}
+p{font-size:13px;color:var(--muted);margin:5px 0}
+@media(max-width:760px){main{padding:14px}header,footer{align-items:flex-start;flex-direction:column}button{font-size:12px;padding:7px}figcaption{font-size:10px;bottom:7px}figcaption:first-of-type{left:7px}figcaption:last-of-type{right:7px}}
+</style>
+<main>
+<header><div><small>Three.js / WebGPU &nbsp; · &nbsp; 1793 × 877</small><h1>Sân đình mùa thu</h1></div>
+<nav aria-label="Chế độ đối chiếu"><button data-mode="slide" aria-pressed="true">Kéo so sánh</button><button data-mode="mix">Chồng ảnh</button><button data-mode="diff">Sai khác</button></nav></header>
+<figure id="stage" role="slider" tabindex="0" aria-label="Tỷ lệ ảnh gốc" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-mode="slide">
+<img src="qa/hero.png" alt="Bản dựng WebGPU">
+<div id="before"><img src="reference.png" alt="Ảnh gốc"></div>
+<div id="split"></div><figcaption>Ảnh gốc</figcaption><figcaption>Bản dựng</figcaption></figure>
+<footer><section aria-label="Vùng ảnh"></section><p id="hint">Kéo trên ảnh hoặc dùng phím ← → để đối chiếu.</p></footer>
+</main>
+<script>
+const stage=document.querySelector('#stage'),hint=document.querySelector('#hint')
+const views=[['Toàn cảnh',.5,.5,1],['Cổng đá',.341,.518,1.8],['Chính điện',.67,.20,2.48],['Gian hàng',.206,.17,2.7],['Sân lát đá',.535,.427,2.9],['Nhà mái rơm',.743,.744,2.47]]
+let value=50
+function split(v){
+  value=Math.max(0,Math.min(100,v))
+  stage.style.setProperty('--pos',value+'%')
+  stage.setAttribute('aria-valuenow',Math.round(value))
+  if(stage.dataset.mode==='mix')hint.textContent='Ảnh gốc '+Math.round(value)+'%  ·  Bản dựng '+(100-Math.round(value))+'%'
+}
+function drag(e){const r=stage.getBoundingClientRect();split(100*(e.clientX-r.x)/r.width)}
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag(e)}
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))drag(e)}
+stage.onkeydown=e=>{
+  if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+    e.preventDefault()
+    split(e.key==='Home'?0:e.key==='End'?100:value+(e.key==='ArrowLeft'?-2:2))
+  }
+}
+for(const b of document.querySelectorAll('nav button')) b.onclick=()=>{
+  for(const c of b.parentNode.children)c.setAttribute('aria-pressed',c===b)
+  stage.dataset.mode=b.dataset.mode
+  hint.textContent=b.dataset.mode==='diff'?'Vùng tối cho biết hai ảnh gần màu nhau.':'Kéo trên ảnh hoặc dùng phím ← → để đối chiếu.'
+  split(50)
+}
+for(const [label,x,y,z] of views){
+  const b=document.createElement('button')
+  b.textContent=label
+  b.setAttribute('aria-pressed',z===1)
+  b.onclick=()=>{
+    for(const c of b.parentNode.children)c.setAttribute('aria-pressed',c===b)
+    for(const img of stage.querySelectorAll('img')){
+      img.style.width=img.style.height=z*100+'%'
+      img.style.left=Math.min(0,Math.max(1-z,.5-x*z))*100+'%'
+      img.style.top=Math.min(0,Math.max(1-z,.5-y*z))*100+'%'
+    }
+  }
+  document.querySelector('section').appendChild(b)
+}
+</script>
+</html>

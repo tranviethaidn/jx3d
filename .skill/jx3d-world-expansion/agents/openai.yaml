@@ -1,0 +1,4 @@
+interface:
+  display_name: "JX3D World Expansion"
+  short_description: "Extend regions with coherent scale and lifecycle"
+  default_prompt: "Use $jx3d-world-expansion to add the requested region to the existing world."

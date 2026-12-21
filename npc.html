@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhân vật · Ba Lăng huyện</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#352d25;--red:#903727;--line:#6656424a;--edge:clamp(20px,4vw,80px);font:14px "Segoe UI",Arial,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 50% 39%,#fffdf8 5%,#f3eee5 56%,#e2d9cc 100%)}
+canvas{display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+button,select{color:inherit;font:inherit;background:none;border:0;cursor:pointer}
+button:hover,.picker:hover{color:var(--red)}
+button:focus-visible,.picker:focus-within{outline:2px solid var(--red);outline-offset:4px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#ui{position:absolute;inset:0;pointer-events:none;z-index:1;user-select:none}
+button,select,.picker{pointer-events:auto}
+header{position:absolute;left:var(--edge);top:6vh;width:26vw}
+.brand,.details,.paging,.picker,#scale{display:flex;align-items:center}
+.brand{gap:11px;letter-spacing:.18em;color:var(--red);font-weight:650;font-size:12px}
+.brand svg{padding:4px;width:34px;height:34px;color:#fff9ee;background:var(--red);border-radius:3px}
+.picker{position:relative;width:fit-content;max-width:100%;gap:10px;margin:5vh 0 16px;border-bottom:1px solid var(--line);padding:0 0 10px}
+h1{font:400 clamp(24px,2.75vw,53px)/1.15 "Times New Roman",serif;letter-spacing:-.028em;margin:0;text-wrap:balance}
+select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+.details{gap:14px;font-size:13px;color:#695c4e;font-variant-numeric:tabular-nums}
+#scale{padding:0;gap:7px;min-height:36px}
+#scale::before{content:"";width:12px;height:12px;border-radius:2px;border:1px solid var(--line);background:#fff9ee}
+#scale[aria-pressed=true]{color:var(--red)}
+#scale[aria-pressed=true]::before{background:var(--red);box-shadow:inset 0 0 0 2px #fff9ee}
+.paging{gap:15px;margin-top:3vh;font-variant-numeric:tabular-nums;color:#756657;letter-spacing:.09em}
+.paging button{border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;width:42px;height:42px}
+.paging button:hover{border-color:var(--red);background:#fff8}
+#number{font-weight:600;color:var(--red)}
+.views{position:absolute;right:var(--edge);top:50%;transform:translateY(-50%);width:clamp(136px,12vw,200px);display:grid}
+.views button{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;height:clamp(44px,6vh,62px);border-bottom:1px solid var(--line)}
+.views button::after{content:attr(data-key);font-size:11px;opacity:.7}
+.views button:hover{background:#fffc}
+.views [aria-pressed=true]{color:var(--red);font-weight:600;box-shadow:inset 3px 0 var(--red);background:#fff9f2b3}
+.hint{position:absolute;bottom:6vh;left:var(--edge);margin:0;color:#66594b;font-size:12px;line-height:1.9}
+#status{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);margin:0;color:var(--red);text-align:center}
+@media(max-width:800px),(max-height:520px){
+  :root{--edge:16px}
+  .brand{letter-spacing:.08em;font-size:10px;gap:7px}
+  .brand svg{width:26px;height:26px}
+  .views{width:120px}
+  .views button{font-size:13px;height:38px;padding:0 9px}
+  .paging{gap:8px;font-size:12px}
+  .paging button{width:36px;height:36px}
+  .details{gap:10px;font-size:12px}
+  .hint{display:none}
+  .picker{margin:3vh 0 2px}
+  h1{font-size:22px}
+}
+@media(max-aspect-ratio:11/10){
+  :root{--edge:clamp(12px,4vw,30px)}
+  header{top:12px;width:calc(100% - 2 * var(--edge));display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:7px}
+  .brand{height:38px}
+  .paging{margin:0;grid-area:1/2}
+  .picker{grid-area:2/1/3/3;margin:0;padding:0;border:0;gap:6px}
+  .details{grid-area:3/1/4/3}
+  #scale{min-height:26px}
+  .views{width:auto;left:0;right:0;top:auto;bottom:0;transform:none;display:flex;justify-content:space-evenly;background:#f9f6efdb;padding-bottom:env(safe-area-inset-bottom)}
+  .views button{justify-content:center;padding:0 5px;height:52px;flex:auto;white-space:nowrap;border:0}
+  .views [aria-pressed=true]{box-shadow:inset 0 3px var(--red)}
+  .views button::after,.hint{display:none}
+  #status{bottom:60px;width:90%}
+}
+@media(max-width:360px){.brand{font-size:9px;letter-spacing:.06em}.views button{font-size:12px}.paging{gap:5px}}
+</style>
+</head>
+<body>
+<main id="ui">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12q8 0 13-8 5 8 13 8l-3 2H6zM8 15v7m16-7v7m-11-7v6m6-6v7M3 23q7-3 13 0t13 0M3 27q7-3 13 0t13 0"/></svg>
+      BA LĂNG HUYỆN
+    </div>
+    <div class="picker">
+      <h1 aria-live="polite"></h1>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      <select id="npc" aria-label="Chọn nhân vật"></select>
+    </div>
+    <div class="details">
+      <span id="height" title="Ước lượng từ mặt đất đến đỉnh đầu, không tính búi tóc và mũ"></span>
+      <button id="scale" aria-pressed="false" title="Giữ nguyên tỉ lệ khi đổi nhân vật để so sánh chiều cao">Cùng tỉ lệ</button>
+    </div>
+    <nav class="paging" aria-label="Chuyển nhân vật">
+      <button id="previous" aria-label="Nhân vật trước" title="Nhân vật trước (←)"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+      <div><span id="number"></span> / <span id="total"></span></div>
+      <button id="next" aria-label="Nhân vật sau" title="Nhân vật sau (→)"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </nav>
+  </header>
+  <nav class="views" aria-label="Góc nhìn">
+    <button data-view="front" data-key="1">Mặt trước</button>
+    <button data-view="quarter" data-key="2">Góc ¾</button>
+    <button data-view="side" data-key="3">Nghiêng</button>
+    <button data-view="rear" data-key="4">Mặt sau</button>
+    <button data-view="portrait" data-key="5">Chân dung</button>
+  </nav>
+  <p class="hint">Kéo để xoay · Cuộn để thu phóng<br>Giữ Shift và kéo để di chuyển</p>
+  <p id="status" role="status">Đang tải nhân vật…</p>
+</main>
+<script type="module" src="./src/npc/view.ts"></script>
+</body>
+</html>

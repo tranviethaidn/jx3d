@@ -1,0 +1,4 @@
+interface:
+  display_name: "JX3D Interaction"
+  short_description: "Refine cameras, inspection controls and input"
+  default_prompt: "Use $jx3d-interaction to implement and test the requested viewer interaction."
