@@ -209,7 +209,7 @@ export function viewer(camera:OrthographicCamera, canvas:HTMLCanvasElement, togg
     }else if(dragPan)pan(dx,dy)
     else{
       requestedYaw-=dx*.0037
-      requestedPitch=clamp(requestedPitch+dy*.003,elevation-.135,elevation+.59)
+      requestedPitch=clamp(requestedPitch+dy*.003,elevation-.36,elevation+.75)
       dirty=true
     }
     pos.copy(next)
